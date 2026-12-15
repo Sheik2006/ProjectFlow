@@ -1,0 +1,22 @@
+{
+  "name": "projectflow",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev -w @projectflow/server\" \"npm run dev -w @projectflow/client\"",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build -w @projectflow/shared && npm run build -w @projectflow/server && npm run build -w @projectflow/client",
+    "test:e2e": "npm run test:e2e -w @projectflow/client --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
